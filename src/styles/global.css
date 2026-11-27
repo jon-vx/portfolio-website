@@ -42,32 +42,46 @@
   --dot: rgba(42, 37, 26, 0.08);
 }
 
-.ascii-cat,
-.ascii-tv {
-  position: fixed;
-  top: 1rem;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  line-height: 1.1;
-  color: var(--muted);
-  white-space: pre;
+/* ascii art: inline row below the content by default */
+.ascii-art {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  max-width: 640px;
+  margin: 3rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
   pointer-events: none;
   user-select: none;
 }
 
-.ascii-cat { left: 1rem; }
-.ascii-tv  { right: 1rem; }
+.ascii-cat,
+.ascii-tv {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.1;
+  color: var(--muted);
+  white-space: pre;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
 
-@media (max-width: 720px) {
-  .ascii-tv { display: none; }
-  .ascii-cat {
-    position: static;
-    width: fit-content;
-    margin: 3rem auto 0;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.7rem;
+/* pin to the corners only when both sides have room beside the 640px column
+   (html is zoomed 1.2x here, so 640px column + ~20ch art each side ≈ 1140px) */
+@media (min-width: 1140px) {
+  .ascii-art {
+    display: contents;
   }
+  .ascii-cat,
+  .ascii-tv {
+    position: fixed;
+    top: 1rem;
+    font-size: 0.65rem;
+  }
+  .ascii-cat { left: 1rem; }
+  .ascii-tv  { right: 1rem; }
 }
 
 .theme-toggle {
@@ -89,7 +103,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 15px; }
+html { font-size: 15px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* render desktop at the size it looked at 120% browser zoom */
 @media (min-width: 721px) {
