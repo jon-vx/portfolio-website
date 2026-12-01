@@ -14,21 +14,6 @@
   --sans: -apple-system, BlinkMacSystemFont, "Noto Sans", "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f3ead0;
-    --fg: #1f1a12;
-    --muted: #5c5741;
-    --accent: #9b7632;
-    --accent-deep: #7b3428;
-    --line: #d4c89a;
-    --selection-bg: #d0aa56;
-    --selection-fg: #1a1614;
-    --badge-fg: #f3ead0;
-    --dot: rgba(42, 37, 26, 0.08);
-  }
-}
-
 :root[data-theme="light"] {
   --bg: #f3ead0;
   --fg: #1f1a12;
@@ -210,15 +195,7 @@ ul { list-style: none; }
 .projects a:hover .name { color: var(--accent); }
 .projects a:hover { border-color: var(--accent); }
 
-.bullets {
-  list-style: disc;
-  padding-left: 1.1rem;
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.projects .bullets li { margin-bottom: 0.2rem; }
+.projects .desc { margin-top: 0.15rem; }
 
 .projects p {
   color: var(--muted);

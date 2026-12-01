@@ -44,9 +44,7 @@ const { title } = Astro.props;
     (() => {
       const btn = document.getElementById("theme-toggle");
       const root = document.documentElement;
-      const currentTheme = () =>
-        root.getAttribute("data-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const currentTheme = () => root.getAttribute("data-theme") || "dark";
       const render = () => {
         btn.textContent = currentTheme() === "dark" ? "☀ light" : "☾ dark";
       };

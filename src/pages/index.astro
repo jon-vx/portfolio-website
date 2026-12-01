@@ -29,11 +29,7 @@ import { site } from "../data/site";
               ? <a href={w.href}><span class="name">{w.org}</span></a>
               : <span class="name">{w.org}</span>}
             <p>{w.role} · {w.period}</p>
-            {w.bullets.length > 0 && (
-              <ul class="bullets">
-                {w.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-            )}
+            {w.desc && <p class="desc">{w.desc}</p>}
           </li>
         ))}
       </ul>
@@ -46,9 +42,7 @@ import { site } from "../data/site";
       {site.projects.map((p) => (
         <li>
           <a href={p.href}><span class="name">{p.name}</span></a>
-          <ul class="bullets">
-            {p.bullets.map((b) => <li>{b}</li>)}
-          </ul>
+          <p class="desc">{p.desc}</p>
         </li>
       ))}
     </ul>
