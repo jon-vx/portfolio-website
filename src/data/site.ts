@@ -1,7 +1,7 @@
 export const site = {
   name: "jon allen",
   city: "boston",
-  blurb: "full stack software engineer and undergraduate researcher.",
+  blurb: "software engineer and undergraduate researcher.",
   socials: [
     { label: "github", href: "https://github.com/jon-vx" },
     { label: "linkedin", href: "https://linkedin.com/in/jonallenvx" },
